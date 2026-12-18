@@ -4,12 +4,20 @@ reg C,B,A;
 wire Y0,Y1,Y2,Y3,Y4,Y5,Y6,Y7;
 
 ls138 uut(
-    .G1(G1),
-    .G2A_n(G2A_n),
-    .G2B_n(G2B_n),
-    .C(C),.B(B),.A(A),
-    .Y0(Y0),.Y1(Y1),.Y2(Y2),.Y3(Y3),
-    .Y4(Y4),.Y5(Y5),.Y6(Y6),.Y7(Y7)
+    G1,
+    G2A_n,
+    G2B_n,
+    C,
+    B,
+    A,
+    Y0,
+    Y1,
+    Y2,
+    Y3,
+    Y4,
+    Y5,
+    Y6,
+    Y7
 );
 
 initial begin
@@ -22,8 +30,10 @@ initial begin
         {C,B,A} = {C,B,A}+1;
     end
     #10;
-    G1=0; #10;
-    G1=1; G2A_n=1; #10;
+    G1=0;
+    #10;
+    G1=1; G2A_n=1;
+    #10;
     $finish;
 end
 endmodule
